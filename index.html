@@ -278,7 +278,18 @@ function loop() {
     if (Math.random() < 0.05) st.it.push({x: 30 + Math.random() * 340, y: 230, vy: Math.random() > 0.5 ? 3.5 : -3.5});
     st.it.forEach((o, idx) => {
       o.y += o.vy;
-      ctx.beginPath(); ctx.arc(o.x, o.y, 11, 0, Math.PI * 2);
-      ctx.fillStyle = curG === 'dodge' ? '#ef4444' : '#fbbf24'; ctx.fill();
-      if (Math.hypot(o.x - st.p1.x, o.y - st.p1.y) < 32) { st.it.splice(idx, 1); pt(curG === 'dodge' ? 2 : 1); }
+   if (Math.hypot(o.x - st.p1.x, o.y - st.p1.y) < 32) { st.it.splice(idx, 1); pt(curG === 'dodge' ? 2 : 1); }
+     
+      else if(Math.hypot(o.x - st.p2.x, o.y - st.p2.y) < 32) { st.it.splice(idx, 1); pt(curG === 'dodge' ? 1 : 2); }
+});
+blob(st.p1.x, 405, c1.f, '#3b82f6');
+blob(st.p2.x, 65, c2.f, '#ef4444');
+}
+aid = requestAnimationFrame(loop);
+}
+upd();
+</script>
+</body>
+</html>
+
 
